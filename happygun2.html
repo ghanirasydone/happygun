@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HAPPY BIRTHDAY ANGGUN</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+    body {
+      background-color: #fef6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .cake {
+      position: relative;
+      width: 200px;
+      height: 300px;
+    }
+    .layer {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        45deg,
+        #ffffff,
+        #ffffff 10px,
+        #fce4ec 10px,
+        #fce4ec 20px
+      );
+      border: 4px solid #eeb6d2;
+      border-radius: 10px;
+    }
+    .layer1 {
+      width: 160px;
+      height: 60px;
+      top: 200px;
+    }
+    .layer2 {
+      width: 120px;
+      height: 50px;
+      top: 140px;
+    }
+    .layer3 {
+      width: 80px;
+      height: 40px;
+      top: 90px;
+    }
+    .frosting {
+      position: absolute;
+      width: 100%;
+      height: 15px;
+      background-color: pink;
+      top: -10px;
+      border-radius: 50% 50% 0 0;
+    }
+    .candle {
+      position: absolute;
+      width: 6px;
+      height: 25px;
+      background-color: #ff69b4;
+      top: 62px;
+      border-radius: 2px;
+    }
+    .flame {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: orange;
+      border-radius: 50%;
+      top: -8px;
+      left: -2px;
+      animation: flicker 0.3s infinite;
+    }
+    .candle1 { left: 35%; }
+    .candle2 { left: 48%; }
+    .candle3 { left: 61%; }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.1) rotate(5deg); }
+      100% { transform: scale(1) rotate(-5deg); }
+    }
+    .layer, .frosting, .candle {
+      opacity: 0;
+      animation: appear 0.5s forwards;
+    }
+
+    .layer1 { animation-delay: 0.7s; }
+    .layer2 { animation-delay: 1.2s; }
+    .layer3 { animation-delay: 1.7s; }
+    .frosting { animation-delay: 2.2s; }
+    .candle1 { animation-delay: 3.1s; }
+    .candle2 { animation-delay: 3.1s; }
+    .candle3 { animation-delay: 3.1s; }
+
+    @keyframes appear {
+      to { opacity: 1; }
+    }
+    .plate {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 20px;
+      background: radial-gradient(circle, #e0c3fc, #8ec5fc);
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      animation: appear 0.5s forwards;
+      animation-delay: 0.5s;
+      opacity: 0;
+      z-index: -1;
+    }
+
+    .firework-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background-color: yellow;
+      border-radius: 50%;
+      opacity: 1;
+      animation: particle-explode 1s ease-out forwards;
+    }
+
+    @keyframes particle-explode {
+      0% {
+        transform: translate(0, 0);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+      }
+    }
+
+    .title {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-family: serif;
+      font-size: 32px;
+      color: #ff69b4;
+      text-shadow: 1px 1px 2px #fff;
+    }
+
+    .title span,
+    .bottom-text span {
+      opacity: 0;
+      animation: appearWord 0.5s forwards;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    @keyframes appearWord {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bottom-text {
+      position: absolute;
+      bottom: 40px;
+      width: 100%;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 24px;
+      color: #ff69b4;
+      text-shadow: 1px 1px 2px #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="title" id="title-text"></h1>
+  <div class="cake">
+    <div class="layer layer1">
+      <div class="frosting"></div>
+    </div>
+    <div class="layer layer2">
+      <div class="frosting"></div>
+    </div>
+    <div class="layer layer3">
+      <div class="frosting"></div>
+    </div>
+    <div class="candle candle1">
+      <div class="flame"></div>
+    </div>
+    <div class="candle candle2">
+      <div class="flame"></div>
+    </div>
+    <div class="candle candle3">
+      <div class="flame"></div>
+    </div>
+    <div class="plate"></div>
+  </div>
+  <div class="bottom-text" id="bottom-text"></div>
+
+  <!-- Fireworks Effect -->
+  <script>
+    function createFireworkBurst() {
+      const centerX = Math.random() * window.innerWidth;
+      const centerY = Math.random() * window.innerHeight / 2;
+
+      for (let i = 0; i < 20; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'firework-particle';
+
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = 60 + Math.random() * 20;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        particle.style.left = `${centerX}px`;
+        particle.style.top = `${centerY}px`;
+        particle.style.setProperty('--x', `${x}px`);
+        particle.style.setProperty('--y', `${y}px`);
+        particle.style.backgroundColor = ['#ff0', '#f0f', '#0ff', '#f00', '#0f0'][Math.floor(Math.random() * 5)];
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 1000);
+      }
+    }
+
+    setInterval(createFireworkBurst, 1200);
+
+    const title = "HAPPY BIRTHDAY ANGGUN";
+    const titleContainer = document.getElementById('title-text');
+    const words = title.split(" ");
+
+    words.forEach((word, index) => {
+      const span = document.createElement('span');
+      span.textContent = word + " ";
+      span.style.animationDelay = `${index * 0.6 + 0.5}s`;
+      titleContainer.appendChild(span);
+    });
+
+    const bottom = "HAPPY 15 TAHUN";
+    const bottomContainer = document.getElementById('bottom-text');
+    const bottomWords = bottom.split(" ");
+
+    bottomWords.forEach((word, index) => {
+      const span = document.createElement('span');
+      span.textContent = word + " ";
+      span.style.animationDelay = `${index * 0.6 + 4.0}s`;
+      bottomContainer.appendChild(span);
+    });
+  </script>
+</body>
+</html>
